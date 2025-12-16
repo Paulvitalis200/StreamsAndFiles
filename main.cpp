@@ -1,15 +1,17 @@
 #include <iostream>
-#include <fstream>
+#include <sstream>
+#include <iomanip>
 
 using namespace std;
 
 
 int main() {
-    fstream file;
-    file.open("file.txt", ios::in | ios::out | ios::app | ios::binary);
+    double number = 12.34;
+    stringstream stream;
+    stream << fixed << setprecision(2) << number;
+    string str = stream.str();
+    // string paul = to_string(number);
 
-    if (file.is_open()) {
-        file.close();
-    }
+    cout << str;
     return 0;
 }
