@@ -1,17 +1,20 @@
 #include <iostream>
 #include <sstream>
-#include <iomanip>
 
 using namespace std;
 
 
 int main() {
-    double number = 12.34;
+    string str = "10 20";
     stringstream stream;
-    stream << fixed << setprecision(2) << number;
-    string str = stream.str();
-    // string paul = to_string(number);
+    stream.str(str);
 
-    cout << str;
+    int first;
+    stream >> first;
+
+    int second;
+    stream >> second;
+
+    cout << first + second;
     return 0;
 }
