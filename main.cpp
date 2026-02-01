@@ -9,8 +9,13 @@ int userPrompt(const string &message) {
         // [10 20]
         cout << message;
         cin >> number;
+
+        // If user enters invalid number, our stream will go into the fail state
+        // We can detect this using cin.fail()
         if (cin.fail()) {
             cout << "Enter a valid number!" << endl;
+
+            // Clear the fail state
             cin.clear();
             // we used the numeric limits to find the largest value we can store of a specific data type e.g int
             //numeric_limits<streamsize>::max()
